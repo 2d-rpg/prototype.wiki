@@ -2,7 +2,7 @@
 
 # Prototype
 
-Release Note[]
+* [Release Note](https://github.com/2d-rpg/prototype/wiki/Release-Note)
 
 ## 開発環境
 
