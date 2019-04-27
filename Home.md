@@ -6,10 +6,10 @@
 
 ## 開発環境
 
-* OS : Mac OS X Mojave 10.14.4, Linux & Windows
+* OS : Mac OS X Mojave 10.14.4, Linux & Windows 10
 * Editor : Atom & Vim
 * Language : C++17
-* Build : CMake 3.14.2
+* Build : CMake 3.10 ~ 3.14
 * External Library : glm, glfw3 3.3, glad, KHR, stb
 
 ## 導入
@@ -61,4 +61,31 @@ HomebrewからOpenGLとGLFWとをインストール後，
 
 ### Linux の場合
 
+端末で
+apt をアップデートし，cmakeをインストール
+```
+$ sudo apt upgrade
+$ sudo apt install cmake
+```  
+OpenGL関連をインストール  
+```
+$ sudo apt-get install -y libx11-dev xorg-dev libglu1-mesa \
+	libglu1-mesa-dev libgl1-mesa-glx libgl1-mesa-dev \
+	libglm-dev
+```  
+GLFWをインストール  
+[GLFWのホームページ](https://www.glfw.org/index.html)からGLFWをダウンロードし，buildディレクトリを作成しそこでビルドする
+```
+$ unzip glfw-3.1.1.zip
+$ mkdir glfw-3.1.1/build
+$ cd glfw-3.1.1/build
+$ cmake ..
+$ make
+$ sudo make install
+```  
+あとはMac OS X の場合と同様にclone&buildすれば良い．
+
 ### Windows 10 の場合
+
+※ 絶対に64bit binaries を用いないこと!  
+32bitのGLFWをインストールする
