@@ -9,8 +9,9 @@
 * OS : Mac OS X Mojave 10.14.4, Linux & Windows 10
 * Editor : Atom & Vim
 * Language : C++17
-* Build : CMake 3.10 ~ 3.14
+* Build : CMake 3.14
 * External Library : glm, glfw3 3.3, glad, KHR, stb
+* Other Tools : MinGW, MSYS2, 
 
 ## 導入
 
@@ -45,7 +46,7 @@ HomebrewからOpenGLとGLFWとをインストール後，
 ```  
 その後makeでbuildする
 ```
-../build$ make
+../build$ make run
 ```  
 
 **注) GLFWに関して、FindGLFW.cmakeがデフォルトで入っていない．そのため自分で用意する必要がある．**  
@@ -87,5 +88,32 @@ $ sudo make install
 
 ### Windows 10 の場合
 
-※ 絶対に64bit binaries を用いないこと!  
-32bitのGLFWをインストールする
+#### MinGW(MinGW-w64ではない)の場合
+これは32bitにしか対応していないのでGLFWも32bitのものをダウンロードする
+`C:¥MinGW¥bin`にlibglfw3.dllを入れ，`C:¥MinGW¥lib`にlibglfw3.aとlibglfw3.dll.aを入れ，`C:MinGW¥include`にGLFWフォルダを入れる．
+GLやglmも同様に`include`に入れる．
+
+あとはMac OS X の場合と同様にclone&buildすれば良い．
+
+#### MSYS2 MinGW 64bit の場合
+これは64bitのGLFWをダウンロードする
+`C:¥msys64¥mingw64¥bin`にlibglfw3.dllを入れ，`C:¥msys64¥mingw64¥lib`にlibglfw3.aとlibglfw3.dll.aを入れ，`C:¥msys64¥mingw64¥include`にGLFWフォルダを入れる．
+GLやglmも同様に`include`に入れる．
+`~/.bashrc`に以下を追加
+```
+$ export LC_ALL=en_US.UTF-8
+$ export LANG=en_US.UTF-8
+$ export LANGUAGE=en_US.UTF-8
+```  
+`~/.bash_profile`に以下を追加
+```
+PATH=$PATH:/mingw64/bin
+```  
+開発環境一式をインストール
+```
+$ pacman -Syuu
+$ pacman -S base-devel
+$ pacman -S mingw-w64-x86_64-toolchain
+$ pacman -S mingw64/mingw-w64-x86_64-cmake
+```  
+あとはMac OS X の場合と同様にclone&buildすれば良い．
