@@ -6,7 +6,7 @@
 
 ## 開発環境
 
-* OS : Mac OS X Mojave 10.14.4, Linux & Windows 10
+* OS : Mac OS X Catalina 10.15.3, Linux & Windows 10
 * Editor : Atom & Vim
 * Language : C++17
 * Build : CMake 3.14
@@ -26,6 +26,11 @@ $ brew upgrade
 ```
 $ brew install cmake
 ```  
+もし，`not writable`が出るならば，
+```
+sudo chown -R $USER /usr/local/bin
+```
+を実行．
 ```
 $ brew install glm
 ``` 
