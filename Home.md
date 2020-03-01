@@ -24,7 +24,7 @@ $ brew upgrade
 ```  
 その後，CMakeをインストール
 ```
-$ brew cmake install
+$ brew install cmake
 ```  
 ```
 $ brew install glm
